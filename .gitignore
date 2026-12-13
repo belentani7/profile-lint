@@ -27,3 +27,5 @@ venv/
 coverage.xml
 htmlcov/
 playwright-report/
+*.bak*
+*.bak-*

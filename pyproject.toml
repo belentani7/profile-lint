@@ -24,7 +24,7 @@ dependencies = []
 dev = [
     "build==1.4.2; python_version < '3.10'",
     "build==1.6.1; python_version >= '3.10'",
-    "ruff==0.17.6",
+    "ruff==0.17.7",
 ]
 
 [project.scripts]

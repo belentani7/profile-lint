@@ -36,3 +36,6 @@ playwright-report/
 .env.*
 !.env.example
 !.env.sample
+
+# Local editor and recovery artifacts
+*.tmp

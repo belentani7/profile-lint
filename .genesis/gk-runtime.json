@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "repository": "profile-lint",
+  "source": "gk.txt",
+  "source_sha256": "f4e23886ada908ab3b9065832426aa9e1e5c78436ad567e228d2fd0ada09c30b",
+  "roles": [
+    "python"
+  ],
+  "tracked_media": {
+    "graphics": {
+      "files": 0,
+      "bytes": 0
+    },
+    "audio": {
+      "files": 0,
+      "bytes": 0
+    },
+    "data": {
+      "files": 0,
+      "bytes": 0
+    },
+    "images": {
+      "files": 0,
+      "bytes": 0
+    },
+    "video": {
+      "files": 0,
+      "bytes": 0
+    }
+  },
+  "policy": {
+    "integrity": "SHA-256; preserve originals",
+    "security": "least privilege; do not export credentials",
+    "web": null,
+    "java": null,
+    "python": {
+      "packaging": "pyproject and locked compatible dependencies",
+      "data": "Parquet/Arrow/DuckDB as appropriate"
+    }
+  }
+}

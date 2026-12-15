@@ -1,29 +1,29 @@
-# AGENTS.md â€” Plantilla Unificada BELENTANI/NOIACORE
+# AGENTS.md — Plantilla Unificada BELENTANI/NOIACORE
 
-## Â¿QuÃ© es este repositorio
+## ¿Qué es este repositorio
 
-`profile-lint` â€” Proyecto BELENTANI: profile-lint
+`_TEMPLATES` — Proyecto BELENTANI: _TEMPLATES
 
-**Tipo**: webgl-experience (web-app | python-lib | mcp-server | webgl-experience | data-pipeline | monorepo-package | documentation)
+**Tipo**: config (web-app | python-lib | mcp-server | webgl-experience | data-pipeline | monorepo-package | documentation)
 
 ## Stack Unificado
 
 ### Frontend / WebGL
 - **TypeScript** + **React** (si aplica) / Vanilla ES Modules
 - **Vite** (dev/build) o **Next.js** (SSR)
-- **Three.js r187+** con **WebGPURenderer** â†’ fallback **WebGL2**
+- **Three.js r187+** con **WebGPURenderer** → fallback **WebGL2**
 - **GSAP** para animaciones
 - **WGSL / GLSL ES 3.00** para shaders
 - **KTX2 (Basis Universal)** para texturas GPU
-- **GLB (glTF 2.0/2.1) + Meshopt/Draco** para geometrÃ­a
+- **GLB (glTF 2.0/2.1) + Meshopt/Draco** para geometría
 
 ### Backend / Python Core
 - **Python 3.12+** (3.15 preferred: lazy imports, UTF-8 default, free-threading opcional)
-- **uv** para gestiÃ³n de dependencias y entornos (`uv init`, `uv add`, `uv run`)
+- **uv** para gestión de dependencias y entornos (`uv init`, `uv add`, `uv run`)
 - **FastAPI** / **Starlette** para APIs
-- **Pydantic v2** para validaciÃ³n
-- **DuckDB** (analÃ­tica embebida) + **SQLite** (OLTP embebido) + **PostgreSQL + pgvector** (producciÃ³n)
-- **LanceDB / Qdrant** para bÃºsqueda vectorial (embeddings CLAP 512d)
+- **Pydantic v2** para validación
+- **DuckDB** (analítica embebida) + **SQLite** (OLTP embebido) + **PostgreSQL + pgvector** (producción)
+- **LanceDB / Qdrant** para búsqueda vectorial (embeddings CLAP 512d)
 - **Polars / PyArrow / Apache Parquet** para Big Data columnar
 - **WebDataset (.tar.zst shards)** para datasets multimedia masivos
 
@@ -32,42 +32,42 @@
 - **Opus 96 kbps** (web/streaming) + **FLAC -8** (archivo lossless)
 - **loudnorm=I=-14:TP=-1.5** (Spotify/Audio streaming standard)
 - **librosa / soundfile / pyloudnorm / ffmpeg** para procesamiento Python
-- **CLAP embeddings** (512d) para bÃºsqueda semÃ¡ntica de audio
+- **CLAP embeddings** (512d) para búsqueda semántica de audio
 
 ### Agentes / MCP
 - **MCP Python SDK v2.3.0** (`MCPServer`, `mcp-types`, OTel, stdio/Streamable HTTP)
 - **Protocolo MCP 2026-07-28** (stateless, `server/discover`, MRTR, Tasks extension)
 - **Transporte**: `stdio` (local) + `streamable-http` (remoto)
-- **Servidores MCP estÃ¡ndar**: `filesystem-mcp`, `database-mcp`, `audio-mcp`, `graphics-mcp`, `webgl-mcp`, `agent-mcp`, `memory-mcp`, `knowledge-mcp`, `analytics-mcp`
+- **Servidores MCP estándar**: `filesystem-mcp`, `database-mcp`, `audio-mcp`, `graphics-mcp`, `webgl-mcp`, `agent-mcp`, `memory-mcp`, `knowledge-mcp`, `analytics-mcp`
 
 ### Datos / Big Data
 - **Apache Parquet** (128 MB - 1 GB row groups, Zstd)
-- **Apache Arrow IPC** (.arrow/.feather, zero-copy Pythonâ†”Rust/C++)
+- **Apache Arrow IPC** (.arrow/.feather, zero-copy Python↔Rust/C++)
 - **Zarr v3** (chunks 1-16 MB, Blosc/Zstd) para tensores/espectrogramas
 - **Safetensors** para pesos de modelos
-- **Data Lake**: Bronze (raw) â†’ Silver (clean/Parquet) â†’ Gold (app-ready)
+- **Data Lake**: Bronze (raw) → Silver (clean/Parquet) → Gold (app-ready)
 
 ### Infraestructura
 - **Node.js 20+**, **pnpm** workspaces para monorepos
 - **Docker** / **OCI** containers
 - **HTTP/3 (QUIC)**, **WebTransport**, **WebSockets**
-- **Brotli** (web) / **Zstandard** (archivos) para compresiÃ³n
-- **SHA-256** content-addressable storage para deduplicaciÃ³n
+- **Brotli** (web) / **Zstandard** (archivos) para compresión
+- **SHA-256** content-addressable storage para deduplicación
 
-## CÃ³mo ejecutar
+## Cómo ejecutar
 
 ### Python (uv)
 ```bash
 uv sync                    # Instala deps desde uv.lock
-uv run python -m profile_lint  # Ejecuta mÃ³dulo
-uv add paquete         # AÃ±ade dependencia
+uv run python -m _TEMPLATES  # Ejecuta módulo
+uv add paquete         # Añade dependencia
 ```
 
 ### Node.js (pnpm)
 ```bash
 pnpm install               # Instala deps
 pnpm dev                   # Desarrollo
-pnpm build                 # Build producciÃ³n
+pnpm build                 # Build producción
 pnpm typecheck             # TypeScript check
 pnpm lint                  # ESLint
 pnpm test                  # Tests
@@ -98,21 +98,20 @@ uv run server.py --transport streamable-http  # HTTP transport
 ## Seguridad
 
 - **NUNCA** commitear `.env`, claves, secretos, `*.pem`, `id_rsa*`
-- **gitleaks** en pre-commit y CI (`.gitleaks.toml` estÃ¡ndar)
+- **gitleaks** en pre-commit y CI (`.gitleaks.toml` estándar)
 - Rotar claves expuestas inmediatamente (VERCEL_OIDC_TOKEN, API keys, etc.)
 - Secrets solo en variables de entorno de usuario (Windows)
-- Citar claves: nombre + Ãºltimos 4 chars mÃ¡ximo
-- `AGENTS.md`, `hygiene.yml`, `.cursor/rules/hygiene.mdc` obligatorios en raÃ­z
+- Citar claves: nombre + últimos 4 chars máximo
+- `AGENTS.md`, `hygiene.yml`, `.cursor/rules/hygiene.mdc` obligatorios en raíz
 
 ## Licencia
 
-MIT (cÃ³digo del ecosistema Â© Pedro Marcos Santos Belentani).
+MIT (código del ecosistema © Pedro Marcos Santos Belentani).
 
-## Idioma de documentaciÃ³n
+## Idioma de documentación
 
-**PortuguÃªs > EspaÃ±ol > English (+ CatalÃ )**
+**Português > Español > English (+ Català)**
 
 ---
 
-*Plantilla generada por NOIACORE forge. Personalizar profile-lint, Proyecto BELENTANI: profile-lint, webgl-experience, profile_lint antes de usar.*
-
+*Plantilla generada por NOIACORE forge. Personalizar _TEMPLATES, Proyecto BELENTANI: _TEMPLATES, config, _TEMPLATES antes de usar.*

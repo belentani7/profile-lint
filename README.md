@@ -121,3 +121,9 @@ de CLI están en `tests/test_rules.py` y `tests/test_cli.py`.
 ## Licencia
 
 MIT. Consulta [LICENSE](LICENSE).
+
+
+## 🌌 Módulo Integrado BELENTANI MAX+ (Tutor IA, Voz Humana y Terminal Win)
+- **Tutor IA Adaptativo**: Asistencia pedagógica y técnica integrada.
+- **Voz Humana de Artista**: Síntesis de voz con perfil Belentani (andrógino sutil, close-mic, -14 LUFS).
+- **Terminal Windows 11 Simulada**: Interfaz de comandos interactiva integrada.
